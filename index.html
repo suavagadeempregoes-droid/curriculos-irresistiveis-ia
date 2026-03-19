@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Transforme seu currículo em máquina de entrevistas com IA. Sistema A.R.T.E. validado. Score ATS 85%+. R$47 hoje." />
+  <title>Currículos Irresistíveis com IA — Passe pelo ATS e Consiga Entrevistas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --navy:   #0d1f3c;
+      --navy2:  #162b52;
+      --blue:   #1e4db7;
+      --sky:    #3b82f6;
+      --amber:  #f59e0b;
+      --orange: #f97316;
+      --red:    #dc2626;
+      --green:  #059669;
+      --cream:  #fdf8f0;
+      --white:  #ffffff;
+      --gray50: #f8fafc;
+      --gray100:#f1f5f9;
+      --gray200:#e2e8f0;
+      --gray400:#94a3b8;
+      --gray600:#475569;
+      --gray800:#1e293b;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 32px;
+
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:  0 4px 16px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+      --shadow-lg:  0 12px 40px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.08);
+      --shadow-xl:  0 24px 64px rgba(0,0,0,.18);
+      --shadow-orange: 0 8px 30px rgba(249,115,22,.45);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-body);
+      color: var(--gray800);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a  { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── HELPERS ─────────────────────────────────────────────── */
+    .wrap  { width: 100%; max-width: 860px; margin-inline: auto; padding-inline: 24px; }
+    .wrap--wide { max-width: 1060px; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+    /* ─── NOISE TEXTURE ───────────────────────────────────────── */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ─── BUTTONS ─────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: transform .2s, box-shadow .2s, background .2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn--primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: 18px 36px;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-orange);
+      letter-spacing: .01em;
+    }
+    .btn--primary:hover  { background: #ea580c; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(249,115,22,.55); }
+    .btn--primary:active { transform: translateY(0); }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 28px;
+      border: 2px solid rgba(255,255,255,.4);
+    }
+    .btn--ghost:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    .btn--lg { font-size: 1.2rem; padding: 22px 48px; }
+
+    .btn-arrow { display:inline-block; transition: transform .2s; }
+    .btn--primary:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ─── NAV ─────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 14px 0;
+      transition: background .3s, box-shadow .3s;
+    }
+    .nav.scrolled {
+      background: rgba(13,31,60,.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,.3);
+      backdrop-filter: blur(12px);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -.01em;
+    }
+    .nav__logo span { color: var(--amber); }
+    .nav__cta { display: none; }
+    @media (min-width: 640px) {
+      .nav__cta { display: inline-flex; }
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(150deg, var(--navy) 0%, var(--navy2) 55%, #1a3a6b 100%);
+      color: var(--white);
+      padding: 140px 0 100px;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.18) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,158,11,.15);
+      border: 1px solid rgba(245,158,11,.4);
+      color: var(--amber);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero__badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(.75); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+      position: relative;
+    }
+
+    .hero__sub {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: rgba(255,255,255,.8);
+      max-width: 580px;
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hero__trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+    }
+    .hero__trust-icon { color: var(--green); font-size: 1rem; }
+
+    /* price card inside hero */
+    .price-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      margin-top: 40px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .price-card__old {
+      font-size: .95rem;
+      text-decoration: line-through;
+      color: rgba(255,255,255,.45);
+    }
+    .price-card__new {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .price-card__tag {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+      margin-top: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .hero__layout {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 60px;
+        align-items: start;
+      }
+    }
+
+    /* ─── STATS BAR ───────────────────────────────────────────── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 32px 0;
+    }
+    .stats-bar__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .stats-bar__grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat__num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--amber);
+    }
+    .stat__label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ─── SECTION STYLES ──────────────────────────────────────── */
+    .section { padding: 88px 0; }
+    .section--alt { background: var(--gray50); }
+    .section--dark {
+      background: linear-gradient(150deg, var(--navy) 0%, var(--navy2) 100%);
+      color: var(--white);
+      position: relative;
+    }
+
+    .section__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(30,77,183,.1);
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section--dark .section__tag {
+      color: var(--amber);
+      background: rgba(245,158,11,.15);
+    }
+
+    .section__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+    .section--dark .section__title { color: var(--white); }
+
+    .section__lead {
+      font-size: 1.1rem;
+      color: var(--gray600);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+    .section--dark .section__lead { color: rgba(255,255,255,.7); }
+
+    .section__header { margin-bottom: 56px; }
+    .section__header--center { text-align: center; }
+    .section__header--center .section__lead { margin-inline: auto; }
+
+    /* ─── PROBLEM SECTION ─────────────────────────────────────── */
+    .problem__grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .problem__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .problem-card {
+      background: var(--white);
+      border: 1px solid var(--gray200);
+      border-radius: var(--radius-md);
+      padding: 28px 28px 28px 68px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .problem-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .problem-card__icon {
+      position: absolute;
+      left: 24px;
+      top: 28px;
+      font-size: 1.4rem;
+    }
+    .problem-card__title {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .problem-card__text {
+      font-size: .9rem;
+      color: var(--gray600);
+      line-height: 1.55;
+    }
+
+    .problem__insight {
+      margin-top: 48px;
+      background: linear-gradient(135deg, #fef2f2, #fff);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+    }
+    .problem__insight p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--gray800);
+    }
+    .problem__insight strong { color: var(--red); }
+
+    /* ─── SOLUTION / ARTE ─────────────────────────────────────── */
+    .arte-grid {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 600px) {
+      .arte-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .arte-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      transition: background .2s, transform .2s;
+    }
+    .arte-card:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+
+    .arte-card__letter {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .arte-card__title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .arte-card__text {
+      font-size: .9rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+    }
+
+    /* ─── BENEFITS ────────────────────────────────────────────── */
+    .benefits-list {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .benefits-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1px solid var(--gray200);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .benefit-item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .benefit-item__icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .benefit-item__title {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--gray800);
+      margin-bottom: 4px;
+    }
+    .benefit-item__text {
+      font-size: .875rem;
+      color: var(--gray600);
+      line-height: 1.55;
+    }
+
+    /* ─── WHAT'S INCLUDED ─────────────────────────────────────── */
+    .includes-grid {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .includes-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 960px) {
+      .includes-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .include-card {
+      background: var(--white);
+      border: 1px solid var(--gray200);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .25s, transform .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .include-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gray50), transparent);
+      pointer-events: none;
+    }
+    .include-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+    .include-card--featured {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, #fffbeb, #fff);
+    }
+    .include-card--featured::before {
+      background: linear-gradient(135deg, rgba(245,158,11,.05), transparent);
+    }
+
+    .include-card__emoji {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .include-card__title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gray800);
+      margin-bottom: 10px;
+    }
+    .include-card__desc {
+      font-size: .875rem;
+      color: var(--gray600);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .include-card__list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .include-card__list li {
+      font-size: .825rem;
+      color: var(--gray600);
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+    .include-card__list li::before {
+      content: '•';
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .include-card__badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: var(--amber);
+      color: var(--navy);
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* price highlight inside includes */
+    .total-value {
+      background: var(--gray50);
+      border: 2px dashed var(--gray200);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      text-align: center;
+      margin-top: 48px;
+    }
+    .total-value__was {
+      font-size: 1rem;
+      color: var(--gray400);
+      text-decoration: line-through;
+      margin-bottom: 6px;
+    }
+    .total-value__now {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .total-value__note {
+      font-size: .9rem;
+      color: var(--gray600);
+      margin-top: 10px;
+    }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────────── */
+    .testimonials-grid {
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 720px) {
+      .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--gray200);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .testimonial-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .testimonial-card__stars {
+      color: var(--amber);
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+    .testimonial-card__text {
+      font-size: .95rem;
+      color: var(--gray600);
+      line-height: 1.7;
+      font-style: italic;
+      flex: 1;
+    }
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-card__avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .testimonial-card__name {
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--gray800);
+    }
+    .testimonial-card__role {
+      font-size: .8rem;
+      color: var(--gray400);
+    }
+    .testimonial-card__metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    /* ─── GUARANTEE ───────────────────────────────────────────── */
+    .guarantee-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid var(--amber);
+      border-radius: var(--radius-xl);
+      padding: clamp(36px, 6vw, 64px) clamp(28px, 6vw, 72px);
+      display: grid;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .guarantee-box { grid-template-columns: auto 1fr; }
+    }
+    .guarantee-box__icon {
+      font-size: 4.5rem;
+      text-align: center;
+    }
+    .guarantee-box__title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 12px;
+    }
+    .guarantee-box__text {
+      font-size: 1rem;
+      color: #78350f;
+      line-height: 1.7;
+    }
+
+    /* ─── FAQ ─────────────────────────────────────────────────── */
+    .faq-list { display: grid; gap: 12px; }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--gray200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-item__btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      gap: 16px;
+      font-family: var(--font-body);
+    }
+    .faq-item__question {
+      font-weight: 600;
+      font-size: .975rem;
+      color: var(--gray800);
+    }
+    .faq-item__chevron {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--gray100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, transform .3s;
+      font-size: .75rem;
+    }
+    .faq-item.open .faq-item__chevron {
+      transform: rotate(180deg);
+      background: var(--blue);
+      color: var(--white);
+    }
+    .faq-item__body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+    }
+    .faq-item.open .faq-item__body { max-height: 400px; }
+    .faq-item__answer {
+      padding: 0 28px 24px;
+      font-size: .925rem;
+      color: var(--gray600);
+      line-height: 1.7;
+    }
+
+    /* ─── COMPARISON TABLE ────────────────────────────────────── */
+    .compare-grid {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .compare-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .compare-col__head {
+      padding: 24px 28px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .compare-col--bad .compare-col__head  { background: #fef2f2; color: var(--red); }
+    .compare-col--good .compare-col__head { background: #ecfdf5; color: var(--green); }
+
+    .compare-col__body { padding: 20px 28px; background: var(--white); border: 1px solid var(--gray200); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .compare-col__body li {
+      font-size: .9rem;
+      color: var(--gray600);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray100);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .compare-col__body li:last-child { border-bottom: none; }
+    .compare-col--bad  .compare-col__body li::before { content: '✗'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+    .compare-col--good .compare-col__body li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ─── FINAL CTA ───────────────────────────────────────────── */
+    .final-cta {
+      background: linear-gradient(150deg, var(--navy) 0%, var(--navy2) 100%);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,158,11,.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .final-cta__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .final-cta__sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.7);
+      max-width: 520px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+    .final-cta__trust {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .final-cta__trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.6);
+    }
+    .final-cta__trust-item span:first-child { color: var(--green); }
+
+    /* ─── URGENCY BANNER ──────────────────────────────────────── */
+    .urgency-banner {
+      background: var(--red);
+      color: var(--white);
+      text-align: center;
+      padding: 14px;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    /* ─── STICKY BAR ──────────────────────────────────────────── */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(13,31,60,.98);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 800;
+      transform: translateY(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .sticky-bar.visible { transform: translateY(0); }
+    .sticky-bar__text {
+      color: rgba(255,255,255,.75);
+      font-size: .85rem;
+      display: none;
+    }
+    @media (min-width: 480px) { .sticky-bar__text { display: block; } }
+
+    .sticky-bar__price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .sticky-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: var(--gray800);
+      color: rgba(255,255,255,.55);
+      padding: 40px 0;
+      text-align: center;
+    }
+    footer a { color: var(--amber); transition: opacity .2s; }
+    footer a:hover { opacity: .75; }
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .footer__links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 14px 0;
+      font-size: .85rem;
+    }
+    .footer__disclaimer {
+      font-size: .78rem;
+      max-width: 560px;
+      margin: 16px auto 0;
+      line-height: 1.6;
+      opacity: .6;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE HELPERS ──────────────────────────────────── */
+    @media (max-width: 639px) {
+      .section { padding: 64px 0; }
+      .hero { padding: 120px 0 80px; }
+      .hero__actions { flex-direction: column; }
+      .btn--lg { width: 100%; font-size: 1.05rem; }
+      .price-card { max-width: 100%; }
+      .total-value__now { font-size: 2.8rem; }
+      .guarantee-box { text-align: center; }
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gray100); }
+    ::-webkit-scrollbar-thumb { background: var(--gray400); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<!-- URGENCY TOP -->
+<div class="urgency-banner">
+  ⏰ Oferta por tempo limitado — R$ 47 hoje (de R$ 97). Acesso imediato após pagamento.
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <div class="nav__logo">Currículos <span>Irresistíveis</span></div>
+      <a href="https://SEULINKAQUI.com" class="btn btn--primary nav__cta" style="padding:12px 22px;font-size:.875rem;">
+        Garantir acesso — R$ 47 <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero noise">
+  <div class="hero__grid"></div>
+  <div class="wrap">
+    <div class="hero__layout">
+      <div>
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Método A.R.T.E.™ validado
+        </div>
+
+        <h1>
+          Pare de enviar currículos<br>
+          para o <em>vazio.</em>
+        </h1>
+
+        <p class="hero__sub">
+          Transforme seu currículo em máquina de aprovação ATS e finalmente seja chamado para entrevistas — em 30 dias ou menos.
+        </p>
+
+        <div class="hero__actions">
+          <a href="https://SEULINKAQUI.com" class="btn btn--primary btn--lg">
+            Quero meu currículo irresistível <span class="btn-arrow">→</span>
+          </a>
+          <a href="#como-funciona" class="btn btn--ghost">
+            Ver como funciona
+          </a>
+        </div>
+
+        <div class="hero__trust">
+          <span class="hero__trust-item"><span class="hero__trust-icon">✓</span> Acesso imediato</span>
+          <span class="hero__trust-item"><span class="hero__trust-icon">✓</span> Garantia de 7 dias</span>
+          <span class="hero__trust-item"><span class="hero__trust-icon">✓</span> Pagamento seguro</span>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-card__old">De R$ 97,00</div>
+        <div class="price-card__new">R$ 47</div>
+        <div class="price-card__tag">Acesso vitalício + bônus inclusos</div>
+        <a href="https://SEULINKAQUI.com" class="btn btn--primary" style="margin-top:20px;width:100%;justify-content:center;">
+          Garantir agora <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stats-bar__grid">
+      <div class="stat reveal">
+        <div class="stat__num">93%</div>
+        <div class="stat__label">dos currículos eliminados antes de chegarem a um humano</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num">85–95%</div>
+        <div class="stat__label">score ATS médio após o método</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num">3–5×</div>
+        <div class="stat__label">aumento na taxa de resposta de recrutadores</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num">30 dias</div>
+        <div class="stat__label">para recolocação usando o plano estruturado</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__header reveal">
+      <div class="section__tag">O problema real</div>
+      <h2 class="section__title">Você está qualificado, mas ninguém te chama?</h2>
+      <p class="section__lead">O problema não é você. É o robô que decide quem avança — e ele tem regras que ninguém te contou.</p>
+    </div>
+
+    <div class="problem__grid">
+      <div class="problem-card reveal">
+        <span class="problem-card__icon">📭</span>
+        <div class="problem-card__title">80 currículos enviados. 3 respostas.</div>
+        <p class="problem-card__text">A sensação de gritar no vácuo. Esforço real, retorno quase zero.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-card__icon">🤖</span>
+        <div class="problem-card__title">Eliminado em 2 segundos pelo ATS.</div>
+        <p class="problem-card__text">O sistema automatizado descarta currículos antes de qualquer humano ler uma linha.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-card__icon">🎯</span>
+        <div class="problem-card__title">Vaga perfeita. Nem passou do filtro.</div>
+        <p class="problem-card__text">Qualificação comprovada, mas incompatibilidade técnica com o algoritmo.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-card__icon">📉</span>
+        <div class="problem-card__title">Confiança e dinheiro evaporando.</div>
+        <p class="problem-card__text">Cada mês parado custa em média R$ 4.000 em salário — e algo maior em autoestima.</p>
+      </div>
+    </div>
+
+    <div class="problem__insight reveal">
+      <p>
+        <strong>A verdade cruel:</strong> 93% dos currículos são eliminados automaticamente antes de chegarem a um humano — não por falta de qualificação, mas por incompatibilidade técnica com o ATS (Applicant Tracking System). Enquanto você escreve <em>"trabalhei com vendas"</em>, o robô procura por <strong>"gestão comercial B2B com metodologia SPIN Selling e redução de CAC em 23%"</strong>. Não é questão de inventar mentiras — é questão de traduzir verdades para a linguagem que o sistema entende.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section section--dark noise" id="como-funciona">
+  <div class="wrap">
+    <div class="section__header section__header--center reveal">
+      <div class="section__tag">A solução</div>
+      <h2 class="section__title">Método A.R.T.E.™ — aprenda a língua do robô</h2>
+      <p class="section__lead">O único sistema brasileiro que ensina você a criar currículos que passam pelo robô <em>e</em> conquistam o recrutador — usando IA de forma estratégica.</p>
+    </div>
+
+    <div class="arte-grid">
+      <div class="arte-card reveal">
+        <div class="arte-card__letter">A</div>
+        <div class="arte-card__title">Análise</div>
+        <p class="arte-card__text">Decodifique a vaga e descubra exatamente o que o ATS procura — keywords, estrutura e sinais de relevância.</p>
+      </div>
+      <div class="arte-card reveal">
+        <div class="arte-card__letter">R</div>
+        <div class="arte-card__title">Refinamento</div>
+        <p class="arte-card__text">Transforme tarefas genéricas em resultados mensuráveis que impressionam robôs e recrutadores.</p>
+      </div>
+      <div class="arte-card reveal">
+        <div class="arte-card__letter">T</div>
+        <div class="arte-card__title">Templates</div>
+        <p class="arte-card__text">Use modelos aprovados e 150+ prompts de IA validados — copy-paste direto no ChatGPT ou Claude.</p>
+      </div>
+      <div class="arte-card reveal">
+        <div class="arte-card__letter">E</div>
+        <div class="arte-card__title">Execução</div>
+        <p class="arte-card__text">Aplique o plano de 30 dias estruturado — exatamente o que fazer a cada semana para se recolocar.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:56px;" class="reveal">
+      <a href="https://SEULINKAQUI.com" class="btn btn--primary btn--lg">
+        Quero dominar o sistema <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section__header section__header--center reveal">
+      <div class="section__tag">O que você ganha</div>
+      <h2 class="section__title">Resultados concretos, não promessas vazias</h2>
+      <p class="section__lead">Sem garantia de vaga mágica. Com garantia de método, ferramentas e plano — os três pilares que faltavam.</p>
+    </div>
+
+    <div class="benefits-list">
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">🎯</div>
+        <div>
+          <div class="benefit-item__title">Score ATS de 85–95%</div>
+          <p class="benefit-item__text">Vs. média de 15–30% sem otimização. Seu currículo finalmente passa no filtro automático.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">📈</div>
+        <div>
+          <div class="benefit-item__title">Taxa de resposta 3–5× maior</div>
+          <p class="benefit-item__text">De 2–5% para 12–18% de retorno nas suas candidaturas — números reais de quem aplicou.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">⚡</div>
+        <div>
+          <div class="benefit-item__title">Customização em 15 minutos</div>
+          <p class="benefit-item__text">Método replicável para adaptar o currículo a cada vaga específica — sem reescrever do zero.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">🤖</div>
+        <div>
+          <div class="benefit-item__title">150+ prompts de IA validados</div>
+          <p class="benefit-item__text">Copy-paste no ChatGPT, Claude ou Gemini (ferramentas gratuitas). Zero conhecimento técnico exigido.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">🔍</div>
+        <div>
+          <div class="benefit-item__title">Eliminação de erros invisíveis</div>
+          <p class="benefit-item__text">Checklist de 25 pontos que mata 70% dos currículos antes mesmo da leitura — você vai se surpreender.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">🗓️</div>
+        <div>
+          <div class="benefit-item__title">Plano de 30 dias estruturado</div>
+          <p class="benefit-item__text">Passo a passo exato do que fazer a cada semana — nada de ficar travado sem saber por onde começar.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">💡</div>
+        <div>
+          <div class="benefit-item__title">Confiança técnica real</div>
+          <p class="benefit-item__text">Você saberá exatamente por que passa ou não em cada vaga — sem mais mistério ou chute.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-item__icon">💼</div>
+        <div>
+          <div class="benefit-item__title">Funciona para qualquer área</div>
+          <p class="benefit-item__text">Tecnologia, vendas, marketing, RH, financeiro, operações, saúde, educação — validado em todos os setores.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__header section__header--center reveal">
+      <div class="section__tag">O que você recebe</div>
+      <h2 class="section__title">Tudo que você precisa, em um único acesso</h2>
+      <p class="section__lead">Valor total de R$ 392. Por R$ 47 hoje.</p>
+    </div>
+
+    <div class="includes-grid">
+      <div class="include-card reveal">
+        <div class="include-card__emoji">📘</div>
+        <div class="include-card__title">E-book completo (55+ páginas)</div>
+        <p class="include-card__desc">Método A.R.T.E.™ do zero ao avançado — bastidores técnicos do ATS, erros fatais e casos reais.</p>
+        <ul class="include-card__list">
+          <li>Como o ATS funciona por dentro</li>
+          <li>10 erros fatais que eliminam currículos</li>
+          <li>Casos reais brasileiros (antes/depois)</li>
+          <li>Como conquistar o recrutador humano</li>
+        </ul>
+      </div>
+
+      <div class="include-card include-card--featured reveal">
+        <div class="include-card__badge">Mais popular</div>
+        <div class="include-card__emoji">🤖</div>
+        <div class="include-card__title">150+ prompts de IA validados</div>
+        <p class="include-card__desc">Copy-paste direto no ChatGPT, Claude ou Gemini — organizados por fase do processo seletivo.</p>
+        <ul class="include-card__list">
+          <li>15 prompts de análise de vaga</li>
+          <li>40 prompts de reformulação por setor</li>
+          <li>20 prompts de validação técnica</li>
+          <li>25 prompts de prep para entrevista</li>
+        </ul>
+      </div>
+
+      <div class="include-card reveal">
+        <div class="include-card__emoji">📋</div>
+        <div class="include-card__title">Checklist ATS (25 pontos)</div>
+        <p class="include-card__desc">Validação pré-envio — elimine 70% dos erros técnicos antes de candidatar.</p>
+        <ul class="include-card__list">
+          <li>Erros de formatação invisíveis</li>
+          <li>Otimização de palavras-chave</li>
+          <li>Estrutura de seções</li>
+          <li>Versão imprimível inclusa</li>
+        </ul>
+      </div>
+
+      <div class="include-card reveal">
+        <div class="include-card__emoji">📄</div>
+        <div class="include-card__title">3 templates ATS-friendly</div>
+        <p class="include-card__desc">Editáveis em Word — aprovados por recrutadores de grandes empresas.</p>
+        <ul class="include-card__list">
+          <li>Modelo corporativo (empresas tradicionais)</li>
+          <li>Modelo tech (startups e tecnologia)</li>
+          <li>Modelo executivo (cargos sênior)</li>
+        </ul>
+      </div>
+
+      <div class="include-card reveal">
+        <div class="include-card__emoji">📊</div>
+        <div class="include-card__title">Planilha de rastreamento</div>
+        <p class="include-card__desc">Dashboard de métricas para acompanhar sua evolução com automações incluídas.</p>
+        <ul class="include-card__list">
+          <li>Taxa de resposta por setor</li>
+          <li>Tempo médio até a entrevista</li>
+          <li>Score ATS de cada candidatura</li>
+        </ul>
+      </div>
+
+      <div class="include-card reveal">
+        <div class="include-card__emoji">📅</div>
+        <div class="include-card__title">Plano de ação de 30 dias</div>
+        <p class="include-card__desc">Exatamente o que fazer a cada semana — da análise até as candidaturas reais.</p>
+        <ul class="include-card__list">
+          <li>Semana 1: análise e setup</li>
+          <li>Semana 2: reformulação completa</li>
+          <li>Semana 3: testes e validação</li>
+          <li>Semana 4: execução e candidaturas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="total-value reveal">
+      <div class="total-value__was">Valor total: R$ 392,00</div>
+      <div class="total-value__now">R$ 47</div>
+      <div class="total-value__note">Acesso vitalício + bônus de atualizações 2026 incluso</div>
+      <a href="https://SEULINKAQUI.com" class="btn btn--primary btn--lg" style="margin-top:28px;">
+        Garantir acesso agora <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section__header section__header--center reveal">
+      <div class="section__tag">Resultados reais</div>
+      <h2 class="section__title">Quem aplicou, conseguiu</h2>
+      <p class="section__lead">Casos de brasileiros que usaram o método A.R.T.E. e transformaram sua busca por emprego.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__text">"Eu estava há 4 meses enviando currículos sem resposta. Apliquei o método A.R.T.E., meu score ATS subiu de 27% para 91%. Tive 3 entrevistas na primeira semana e fui contratada em 5 semanas. Valeu cada centavo."</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">AP</div>
+          <div>
+            <div class="testimonial-card__name">Ana Paula</div>
+            <div class="testimonial-card__role">Analista de marketing · São Paulo</div>
+          </div>
+        </div>
+        <span class="testimonial-card__metric">✓ Score ATS: 27% → 91%</span>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__text">"Achei que era falta de experiência. Mas era só falta de otimização técnica. Os prompts de IA transformaram meu currículo completamente. Agora recebo pelo menos 1 retorno a cada 5 candidaturas."</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">CM</div>
+          <div>
+            <div class="testimonial-card__name">Carlos Mendes</div>
+            <div class="testimonial-card__role">Desenvolvedor · Belo Horizonte</div>
+          </div>
+        </div>
+        <span class="testimonial-card__metric">✓ 1 retorno a cada 5 candidaturas</span>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__text">"Estava desempregada há 8 meses. O plano de 30 dias me deu estrutura. Segui cada passo, customizei meu currículo com os templates e consegui recolocação com salário 15% maior que o anterior."</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">JC</div>
+          <div>
+            <div class="testimonial-card__name">Juliana Costa</div>
+            <div class="testimonial-card__role">Gerente comercial · Rio de Janeiro</div>
+          </div>
+        </div>
+        <span class="testimonial-card__metric">✓ Salário 15% maior na recolocação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__header section__header--center reveal">
+      <div class="section__tag">A escolha</div>
+      <h2 class="section__title">Duas escolhas. Uma decisão.</h2>
+      <p class="section__lead">O que acontece com quem continua sem o método — e com quem investe R$ 47 agora.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col compare-col--bad reveal">
+        <div class="compare-col__head">❌ Sem o método</div>
+        <ul class="compare-col__body">
+          <li>Continua enviando currículos genéricos</li>
+          <li>Recebe silêncio como resposta</li>
+          <li>Desemprego prolongado em 2–4 meses</li>
+          <li>R$ 12.000+ em salário perdido</li>
+          <li>Frustrações sem resposta</li>
+          <li>Sem saber por que não é chamado</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-col--good reveal">
+        <div class="compare-col__head">✅ Com o método A.R.T.E.</div>
+        <ul class="compare-col__body">
+          <li>Currículo otimizado para ATS e humanos</li>
+          <li>Taxa de resposta 3–5× maior</li>
+          <li>Recolocação estruturada em 30 dias</li>
+          <li>Investe R$ 47 e recupera o controle</li>
+          <li>Confiança técnica real na busca</li>
+          <li>Sabe exatamente o que melhorar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section">
+  <div class="wrap">
+    <div class="guarantee-box reveal">
+      <div class="guarantee-box__icon">🛡️</div>
+      <div>
+        <div class="guarantee-box__title">Garantia incondicional de 7 dias</div>
+        <p class="guarantee-box__text">
+          Baixe o material. Aplique o método A.R.T.E. por 7 dias completos.
+          Se você não conseguir aumentar seu score ATS ou não achar que vale cada centavo,
+          basta pedir reembolso. Devolvemos 100% sem perguntas, sem burocracia.
+          <strong>Você não arrisca nada. Todo o risco é nosso.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__header section__header--center reveal">
+      <div class="section__tag">Dúvidas</div>
+      <h2 class="section__title">Perguntas frequentes</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Funciona para qualquer área profissional?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Sim! O método A.R.T.E. é baseado em engenharia de ATS, que funciona para todos os setores. Temos casos validados em tecnologia, vendas, marketing, administrativo, RH, financeiro, operações, saúde, educação e mais.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Preciso saber programar ou ser técnico?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Não! Os prompts são 100% copy-paste. Você cola no ChatGPT (gratuito), ajusta seus dados pessoais e usa. Linguagem simples para qualquer nível.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Quanto tempo leva para ver resultados?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Currículo otimizado: 1 dia. Primeira candidatura customizada: dia 2. Primeiras respostas de recrutadores: 1–2 semanas (depende do mercado). Método completo aplicado: 30 dias.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Isso não é "enganar" o sistema?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Não! Você não inventa experiências. Apenas traduz o que já fez para a linguagem que o ATS e o recrutador valorizam. É otimização estratégica, não fabricação — 100% ético.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">E se eu for júnior ou estiver mudando de área?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Funciona! O sistema ensina a destacar projetos acadêmicos, cursos, voluntariado e habilidades transferíveis. Temos casos de perfil júnior com score ATS de 88%.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Posso usar no LinkedIn também?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Sim! O e-book tem capítulo específico sobre otimização de perfil no LinkedIn usando a mesma lógica ATS. Aumenta a visibilidade para recrutadores.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Como recebo o material?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Acesso 100% digital e imediato. Após pagamento aprovado, você recebe login por e-mail para a área de membros. Downloads disponíveis instantaneamente.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Tem suporte se eu tiver dúvidas?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Sim! Suporte por e-mail respondido em até 24 h. Além disso, você entra no grupo de WhatsApp exclusivo de compradores para trocar experiências.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__question">Por que tão barato? Não deveria custar mais?</span>
+          <span class="faq-item__chevron">▾</span>
+        </button>
+        <div class="faq-item__body">
+          <p class="faq-item__answer">Consultoria individual custa R$ 300–500 por hora. Mantemos R$ 47 para tornar o método acessível ao máximo de pessoas. Nossa missão é democratizar a recolocação profissional no Brasil.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="reveal">
+      <h2 class="final-cta__title">Pronto para ser chamado para entrevistas?</h2>
+      <p class="final-cta__sub">Junte-se a quem parou de enviar currículos para o vazio e passou a receber retornos de verdade.</p>
+
+      <a href="https://SEULINKAQUI.com" class="btn btn--primary btn--lg">
+        Quero meu currículo irresistível agora <span class="btn-arrow">→</span>
+      </a>
+
+      <div class="final-cta__trust">
+        <span class="final-cta__trust-item"><span>✓</span> Acesso imediato após pagamento</span>
+        <span class="final-cta__trust-item"><span>✓</span> Garantia incondicional de 7 dias</span>
+        <span class="final-cta__trust-item"><span>✓</span> Pagamento 100% seguro</span>
+        <span class="final-cta__trust-item"><span>✓</span> Suporte incluso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer__brand">Currículos Irresistíveis com IA</div>
+    <p style="font-size:.875rem;">Método A.R.T.E.™ — sistema proprietário</p>
+    <div class="footer__links">
+      <a href="#">Política de privacidade</a>
+      <a href="#">Termos de uso</a>
+    </div>
+    <p style="font-size:.8rem;opacity:.5;">© 2026 Todos os direitos reservados.</p>
+    <p class="footer__disclaimer">
+      Este produto não garante resultados. Resultados dependem de aplicação do método,
+      contexto de mercado e qualificação individual. ATS é marca registrada de seus respectivos proprietários.
+    </p>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sticky-bar__text">🔥 Oferta termina hoje</span>
+  <div class="sticky-bar__right">
+    <span class="sticky-bar__price">R$ 47</span>
+    <a href="https://SEULINKAQUI.com" class="btn btn--primary" style="padding:13px 24px;font-size:.9rem;">
+      Garantir acesso <span class="btn-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  // ─── NAV SCROLL ─────────────────────────────────────────────
+  const nav = document.getElementById('nav');
+  const sticky = document.getElementById('stickyBar');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 60);
+    sticky.classList.toggle('visible', y > 700);
+  }, { passive: true });
+
+  // ─── REVEAL ON SCROLL ────────────────────────────────────────
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => io.observe(el));
+
+  // ─── FAQ ACCORDION ───────────────────────────────────────────
+  document.querySelectorAll('.faq-item__btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-item__btn').setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+</body>
+</html>
